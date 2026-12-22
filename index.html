@@ -1,597 +1,601 @@
 
+
 <!DOCTYPE html>
+
 <html lang="th">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="theme-color" content="#211b18">
+
 <title>Stock Coffee</title>
+
 <style>
+
 :root{
-  --ink:#241d19;
-  --muted:#766b63;
-  --cream:#faf7f2;
-  --card:#fff;
-  --accent:#8b5738;
-  --line:#e9e1d9;
-  --green:#24784b;
-  --red:#bd3e35;
+
+  --ink:#241d19;--muted:#766b63;--cream:#faf7f2;
+
+  --card:#fff;--accent:#8b5738;--line:#e9e1d9;
+
+  --green:#24784b;--red:#bd3e35;
+
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
+
+  margin:0;background:var(--cream);color:var(--ink);
+
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
 }
-header{
-  background:#211b18;
-  color:white;
-  padding:22px 16px 20px;
-}
+
+header{background:#211b18;color:white;padding:22px 16px 20px}
+
 header h1{font-size:22px;margin:0 0 6px}
+
 header p{font-size:13px;color:#d8c9bd;margin:0}
+
 main{max-width:850px;margin:auto;padding:14px}
 
 .tabs{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:7px;
-  margin:14px 0 18px;
-}
-.tab{
-  border:1px solid var(--line);
-  background:white;
-  color:var(--ink);
-  border-radius:12px;
-  padding:12px 3px;
-  white-space:nowrap;
-  font-weight:700;
-  font-size:13px;
-}
-.tab.active{
-  background:var(--accent);
-  color:white;
-  border-color:var(--accent);
-}
-.tab.no-order.active{
-  background:#a43c32;
-  border-color:#a43c32;
+
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+
+  gap:7px;margin:14px 0 18px;
+
 }
 
-.summary{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin:12px 0 18px;
+.tab{
+
+  border:1px solid var(--line);background:white;color:var(--ink);
+
+  border-radius:12px;padding:12px 3px;white-space:nowrap;
+
+  font-weight:700;font-size:13px;
+
 }
-.stat{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:12px 7px;
-  text-align:center;
-}
-.stat small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-}
-.stat strong{
-  display:block;
-  font-size:21px;
-  margin-top:5px;
-}
+
+.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+
+.tab.no-order.active{background:#a43c32;border-color:#a43c32}
+
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 18px}
+
+.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:12px 7px;text-align:center}
+
+.stat small{display:block;color:var(--muted);font-size:11px}
+
+.stat strong{display:block;font-size:21px;margin-top:5px}
+
 .stat.ready strong{color:var(--green)}
+
 .stat.repair strong{color:var(--red)}
 
-.section-title{
-  font-size:17px;
-  font-weight:800;
-  margin:18px 0 10px;
-}
-.item{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:13px;
-  margin-bottom:10px;
-}
-.item-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:12px;
-}
+.section-title{font-size:17px;font-weight:800;margin:18px 0 10px}
+
+.item{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+
 .item-name{font-weight:800;font-size:15px}
 
-/* ลำดับช่องตัวเลขคงเดิม 4 ช่อง */
-.item-fields{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:7px;
-}
-.field label{
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:5px;
-  text-align:center;
-}
+/* คงลำดับช่องตัวเลขตามภาพ */
+
+.item-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+
+.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px;text-align:center}
+
 .field input{
-  width:100%;
-  min-width:0;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:10px 3px;
-  text-align:center;
-  font-size:16px;
-  font-weight:700;
-  color:var(--ink);
-  background:#fff;
-}
-.field input[readonly]{
-  background:#edf6ef;
-  color:var(--green);
-}
-.repair-note{margin-top:10px}
-.repair-note input{
-  width:100%;
-  padding:10px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  font-size:13px;
+
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;
+
+  padding:10px 3px;text-align:center;font-size:16px;font-weight:700;
+
+  color:var(--ink);background:#fff;
+
 }
 
-.btn-row{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:12px 0;
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:11px 14px;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-}
+.field input[readonly]{background:#edf6ef;color:var(--green)}
+
+.repair-note{margin-top:10px}
+
+.repair-note input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+
+button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer}
+
 .primary{background:var(--accent);color:white}
+
 .secondary{background:#eee6df;color:var(--ink)}
+
 .danger{background:#fae9e7;color:var(--red)}
 
 .add-box,.report-box,.history-box,.no-order-box{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:14px;
-  margin:14px 0;
+
+  background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;
+
 }
-.add-box input{
-  width:100%;
-  padding:11px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  font-size:14px;
-  margin:7px 0;
-}
-.report-text{
-  white-space:pre-wrap;
-  line-height:1.65;
-  font-size:13px;
-  background:#faf7f2;
-  padding:12px;
-  border-radius:10px;
-  overflow-wrap:anywhere;
-}
-.history-entry{
-  border-bottom:1px solid var(--line);
-  padding:10px 0;
-  font-size:13px;
-}
+
+.add-box input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:14px;margin:7px 0}
+
+.report-text{white-space:pre-wrap;line-height:1.65;font-size:13px;background:#faf7f2;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+
+.history-entry{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+
 .history-entry:last-child{border:0}
 
-.no-order-intro{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.6;
-  margin-bottom:16px;
-}
-.no-order-category{
-  font-weight:800;
-  font-size:16px;
-  margin:18px 0 5px;
-}
-.no-order-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 2px;
-  border-bottom:1px solid var(--line);
-  font-size:15px;
-}
-.no-order-badge{
-  background:#fae9e7;
-  color:#ad3931;
-  padding:7px 12px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:800;
-}
-.empty-category{
-  font-size:13px;
-  color:#999;
-  padding:12px 2px;
-}
+.no-order-intro{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+
+.no-order-category{font-weight:800;font-size:16px;margin:18px 0 5px}
+
+.no-order-item{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;border-bottom:1px solid var(--line);font-size:15px}
+
+.no-order-badge{background:#fae9e7;color:#ad3931;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:800}
+
+.empty-category{font-size:13px;color:#999;padding:12px 2px}
+
 .hidden{display:none!important}
 
 @media(max-width:390px){
+
   .item-fields{gap:4px}
+
   .field label{font-size:9px}
+
   .field input{font-size:14px;padding:9px 1px}
+
   .summary{gap:5px}
+
   .stat strong{font-size:18px}
+
   .stat small{font-size:10px}
+
   .tab{font-size:12px}
+
 }
+
 </style>
+
 </head>
+
 <body>
 
 <header>
+
   <h1>📦 Stock Coffee</h1>
+
   <p>ระบบจัดการสต๊อก เครื่องชง เครื่องบด และเครื่องปั่น</p>
+
 </header>
 
 <main>
 
   <div class="tabs">
+
     <button class="tab active" data-tab="machine">เครื่องชง</button>
+
     <button class="tab" data-tab="grinder">เครื่องบด</button>
+
     <button class="tab" data-tab="blender">เครื่องปั่น</button>
+
     <button class="tab no-order" data-tab="noOrder">🚫 ไม่สั่ง</button>
+
   </div>
 
   <div id="normalView">
 
     <div class="summary">
-      <div class="stat ready">
-        <small>พร้อมขาย</small>
-        <strong id="totalReady">0</strong>
-      </div>
-      <div class="stat repair">
-        <small>ส่งซ่อม</small>
-        <strong id="totalRepair">0</strong>
-      </div>
-      <div class="stat">
-        <small>มีทั้งหมด</small>
-        <strong id="totalStock">0</strong>
-      </div>
-      <div class="stat">
-        <small>ขายแล้ว</small>
-        <strong id="totalSold">0</strong>
-      </div>
+
+      <div class="stat ready"><small>พร้อมขาย</small><strong id="totalReady">0</strong></div>
+
+      <div class="stat repair"><small>ส่งซ่อม</small><strong id="totalRepair">0</strong></div>
+
+      <div class="stat"><small>มีทั้งหมด</small><strong id="totalStock">0</strong></div>
+
+      <div class="stat"><small>ขายแล้ว</small><strong id="totalSold">0</strong></div>
+
     </div>
 
     <div class="section-title" id="categoryTitle">รายการเครื่องชง</div>
+
     <div id="items"></div>
 
     <div class="add-box">
-      <div class="section-title" style="margin-top:0">
-        ＋ เพิ่มรายการสินค้า
-      </div>
+
+      <div class="section-title" style="margin-top:0">＋ เพิ่มรายการสินค้า</div>
+
       <input id="newName" placeholder="ชื่อรุ่นสินค้า">
-      <button class="primary" onclick="addItem()">
-        เพิ่มรายการในหมวดนี้
-      </button>
+
+      <button class="primary" onclick="addItem()">เพิ่มรายการในหมวดนี้</button>
+
     </div>
 
-    <div class="btn-row">
-      <button class="primary" onclick="makeReport()">
-        📋 สร้างรายงานสต๊อก
-      </button>
-      <button class="secondary" onclick="newCycle()">
-        เริ่มรอบใหม่
-      </button>
-    </div>
+    <!-- รายงานรายสัปดาห์แบบเดิม -->
 
     <div class="report-box">
-      <div class="section-title" style="margin-top:0">รายงานสต๊อก</div>
-      <div id="report" class="report-text">
-        กดสร้างรายงานเพื่อดูสรุปสต๊อก
-      </div>
-      <div class="btn-row">
-        <button class="secondary" onclick="copyReport()">คัดลอกรายงาน</button>
-        <button class="secondary" onclick="saveReport()">บันทึกรายงาน</button>
-      </div>
-    </div>
 
-    <div class="history-box">
-      <div class="section-title" style="margin-top:0">ประวัติรายงาน</div>
-      <div id="history">ยังไม่มีประวัติ</div>
+      <div class="section-title" style="margin-top:0">📋 รายงานสต๊อกรายสัปดาห์</div>
+
+      <div id="report" class="report-text">กดบันทึกรายงานสัปดาห์นี้ เพื่อสรุปสต๊อก</div>
+
+      <div class="btn-row">
+
+        <button class="primary" onclick="saveWeeklyReport()">บันทึกรายงานสัปดาห์นี้</button>
+
+        <button class="secondary" onclick="copyReport()">คัดลอกรายงาน</button>
+
+      </div>
+
+      <div class="btn-row">
+
+        <button class="secondary" onclick="nextWeek()">เริ่มนับสัปดาห์ถัดไป</button>
+
+        <button class="secondary" onclick="toggleHistory()">ดูประวัติรายงาน</button>
+
+      </div>
+
+      <div id="history" class="hidden">
+
+        <div class="section-title">ประวัติรายงาน</div>
+
+        <div id="historyList">ยังไม่มีประวัติ</div>
+
+      </div>
+
     </div>
 
   </div>
 
-  <!-- หน้ารายการไม่สั่ง -->
+  <!-- แท็บไม่สั่ง แยกจากระบบสต๊อก -->
+
   <div id="noOrderView" class="hidden">
+
     <div class="no-order-box">
-      <div class="section-title" style="margin-top:0">
-        🚫 สต๊อกเครื่องที่ไม่มี Stock / ไม่สั่ง
-      </div>
+
+      <div class="section-title" style="margin-top:0">🚫 สต๊อกเครื่องที่ไม่มี Stock / ไม่สั่ง</div>
 
       <div class="no-order-intro">
+
         รายการรุ่นสินค้าที่ไม่มีสต๊อกและไม่มีแผนสั่งซื้อ
+
         แยกจากสต๊อกปกติ ไม่รวมในการคำนวณยอดสต๊อก
+
       </div>
 
       <div class="no-order-category">เครื่องชง</div>
 
-      <div class="no-order-item">
-        <strong>Aurora 3</strong>
-        <span class="no-order-badge">ไม่สั่ง</span>
-      </div>
-      <div class="no-order-item">
-        <strong>Aurora 4</strong>
-        <span class="no-order-badge">ไม่สั่ง</span>
-      </div>
-      <div class="no-order-item">
-        <strong>เครื่อง Lamar</strong>
-        <span class="no-order-badge">ไม่สั่ง</span>
-      </div>
+      <div class="no-order-item"><strong>Aurora 3</strong><span class="no-order-badge">ไม่สั่ง</span></div>
+
+      <div class="no-order-item"><strong>Aurora 4</strong><span class="no-order-badge">ไม่สั่ง</span></div>
+
+      <div class="no-order-item"><strong>เครื่อง Lamar</strong><span class="no-order-badge">ไม่สั่ง</span></div>
 
       <div class="no-order-category">เครื่องบด</div>
+
       <div class="empty-category">ยังไม่มีรายการ</div>
 
       <div class="no-order-category">เครื่องปั่น</div>
+
       <div class="empty-category">ยังไม่มีรายการ</div>
+
     </div>
+
   </div>
 
 </main>
 
 <script>
-const KEY="stockCoffeeApp_v4";
-const HISTORY="stockCoffeeHistory_v2";
+
+const KEY="stockCoffeeApp_v1";
+
+const HISTORY="stockCoffeeHistory_v1";
 
 const defaults={
+
   machine:[
-    ["CM 6",0],
-    ["CM 95",3],
-    ["CM 98 สีเงิน",3],
-    ["CM 98 สีดำ",3],
-    ["Aurora 6",4],
-    ["AI4",0],
-    ["Cosmo Life Pro",3],
-    ["Apresso RS",3],
-    ["Aurora 2",2],
-    ["ปลั๊กแปลงไฟฟ้า",2]
+
+    ["CM 6",0],["CM 95",3],["CM 98 สีเงิน",3],["CM 98 สีดำ",3],
+
+    ["Aurora 6",4],["AI4",0],["Cosmo Life Pro",3],
+
+    ["Apresso RS",3],["Aurora 2",2],["ปลั๊กแปลงไฟฟ้า",2]
+
   ],
+
   grinder:[
-    ["N75",4],
-    ["C800",6],
-    ["A64",8],
-    ["A1 Black",2],
-    ["A1 Pro",3],
-    ["A4",1],
-    ["A2 Pro",2],
-    ["Tita 64 Jx",3],
-    ["A7 Mini",3],
-    ["A7 ตัวใหญ่",1],
-    ["CK74W GBW",2],
-    ["ออโต้แทมป์",2]
+
+    ["N75",4],["C800",6],["A64",8],["A1 Black",2],
+
+    ["A1 Pro",3],["A4",1],["A2 Pro",2],["Tita 64 Jx",3],
+
+    ["A7 Mini",3],["A7 ตัวใหญ่",1],["CK74W GBW",2],["ออโต้แทมป์",2]
+
   ],
+
   blender:[
-    ["Imix 9,900",2],
-    ["Imix 9,500",0],
-    ["Imix 6,000",1],
-    ["Imix 3,500",2]
+
+    ["Imix 9,900",2],["Imix 9,500",0],
+
+    ["Imix 6,000",1],["Imix 3,500",2]
+
   ]
+
 };
 
 let data={};
+
 let current="machine";
+
 let lastReport="";
 
 function loadData(){
+
+  let saved=null;
+
+  // อ่านข้อมูลเดิมก่อน เพื่อไม่ให้ข้อมูลสต๊อกหาย
+
   try{
-    const saved=localStorage.getItem(KEY);
-    if(saved){
+
+    saved=localStorage.getItem(KEY);
+
+    if(!saved)saved=localStorage.getItem("stockCoffeeApp_v4");
+
+    if(!saved)saved=localStorage.getItem("stockCoffeeApp_v3");
+
+  }catch(e){}
+
+  if(saved){
+
+    try{
+
       data=JSON.parse(saved);
 
       ["machine","grinder","blender"].forEach(cat=>{
+
         if(!Array.isArray(data[cat]))data[cat]=[];
 
         data[cat].forEach(item=>{
+
           item.stock=Number(item.stock)||0;
+
           item.sold=Number(item.sold)||0;
+
           item.repair=Number(item.repair)||0;
+
           item.repairNote=item.repairNote||"";
+
         });
+
       });
+
+      saveData();
+
       return;
-    }
-  }catch(e){}
+
+    }catch(e){}
+
+  }
 
   data={};
 
   Object.keys(defaults).forEach(cat=>{
+
     data[cat]=defaults[cat].map(([name,stock])=>({
-      name,
-      stock,
-      sold:0,
-      repair:0,
-      repairNote:"",
-      custom:false
+
+      name,stock,sold:0,repair:0,repairNote:"",custom:false
+
     }));
+
   });
 
   saveData();
+
 }
 
 function saveData(){
+
   localStorage.setItem(KEY,JSON.stringify(data));
+
 }
 
 function escapeHTML(value){
+
   return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
   }[c]));
+
 }
 
 function categoryName(cat){
-  return {
-    machine:"เครื่องชง",
-    grinder:"เครื่องบด",
-    blender:"เครื่องปั่น"
-  }[cat];
+
+  return {machine:"เครื่องชง",grinder:"เครื่องบด",blender:"เครื่องปั่น"}[cat];
+
 }
 
 function selectTab(tab){
+
   current=tab;
 
   document.querySelectorAll(".tab").forEach(btn=>{
+
     btn.classList.toggle("active",btn.dataset.tab===tab);
+
   });
 
   const normal=tab!=="noOrder";
 
   document.getElementById("normalView").classList.toggle("hidden",!normal);
+
   document.getElementById("noOrderView").classList.toggle("hidden",normal);
 
   if(normal)render();
+
 }
 
 function render(){
-  document.getElementById("categoryTitle").textContent=
-    "รายการ"+categoryName(current);
+
+  document.getElementById("categoryTitle").textContent="รายการ"+categoryName(current);
 
   const container=document.getElementById("items");
+
   container.innerHTML="";
 
   data[current].forEach((item,index)=>{
+
     const ready=item.stock-item.sold-item.repair;
+
     const div=document.createElement("div");
 
     div.className="item";
 
     div.innerHTML=`
+
       <div class="item-head">
+
         <div class="item-name">${escapeHTML(item.name)}</div>
-        ${item.custom?
-          `<button class="danger" onclick="deleteItem(${index})">ลบ</button>`:""}
+
+        ${item.custom?`<button class="danger" onclick="deleteItem(${index})">ลบ</button>`:""}
+
       </div>
 
       <div class="item-fields">
 
-        <!-- ช่องที่ 1: จำนวนที่มีทั้งหมด -->
         <div class="field">
+
           <label>จำนวนที่มีทั้งหมด</label>
-          <input type="number" min="0" value="${item.stock}"
-            onchange="changeValue(${index},'stock',this.value)">
+
+          <input type="number" min="0" value="${item.stock}" onchange="changeValue(${index},'stock',this.value)">
+
         </div>
 
-        <!-- ช่องที่ 2: จำนวนที่ขาย -->
         <div class="field">
+
           <label>จำนวนที่ขาย</label>
-          <input type="number" min="0" value="${item.sold}"
-            onchange="changeValue(${index},'sold',this.value)">
+
+          <input type="number" min="0" value="${item.sold}" onchange="changeValue(${index},'sold',this.value)">
+
         </div>
 
-        <!-- ช่องที่ 3: จำนวนส่งซ่อม -->
         <div class="field">
+
           <label>จำนวนส่งซ่อม</label>
-          <input type="number" min="0" value="${item.repair}"
-            onchange="changeValue(${index},'repair',this.value)">
+
+          <input type="number" min="0" value="${item.repair}" onchange="changeValue(${index},'repair',this.value)">
+
         </div>
 
-        <!-- ช่องที่ 4: พร้อมขาย -->
         <div class="field">
+
           <label>พร้อมขาย</label>
+
           <input type="number" value="${ready}" readonly>
+
         </div>
 
       </div>
 
       ${item.repair>0?`
+
         <div class="repair-note">
+
           <input placeholder="หมายเหตุการซ่อม เช่น ส่งซ่อม / รออะไหล่"
-            value="${escapeHTML(item.repairNote)}"
-            onchange="changeNote(${index},this.value)">
+
+          value="${escapeHTML(item.repairNote)}"
+
+          onchange="changeNote(${index},this.value)">
+
         </div>`:""}
+
     `;
 
     container.appendChild(div);
+
   });
 
   updateSummary();
+
 }
 
 function changeValue(index,field,value){
+
   const item=data[current][index];
+
   const number=Math.floor(Number(value));
 
   if(!Number.isFinite(number)||number<0){
+
     alert("กรุณาใส่จำนวนตั้งแต่ 0 ขึ้นไป");
-    render();
-    return;
+
+    render();return;
+
   }
 
   const next={...item,[field]:number};
 
   if(next.sold+next.repair>next.stock){
+
     alert("จำนวนขายรวมกับจำนวนส่งซ่อม ต้องไม่เกินจำนวนที่มีทั้งหมด");
-    render();
-    return;
+
+    render();return;
+
   }
 
   item[field]=number;
+
   saveData();
+
   render();
+
 }
 
 function changeNote(index,value){
+
   data[current][index].repairNote=value;
+
   saveData();
+
 }
 
 function addItem(){
+
   const input=document.getElementById("newName");
+
   const name=input.value.trim();
 
-  if(!name){
-    alert("กรุณาใส่ชื่อสินค้า");
-    return;
-  }
+  if(!name){alert("กรุณาใส่ชื่อสินค้า");return;}
 
-  if(data[current].some(item=>
-    item.name.toLowerCase()===name.toLowerCase()
-  )){
-    alert("มีรายการนี้แล้ว");
-    return;
+  if(data[current].some(item=>item.name.toLowerCase()===name.toLowerCase())){
+
+    alert("มีรายการนี้แล้ว");return;
+
   }
 
   data[current].push({
-    name,
-    stock:0,
-    sold:0,
-    repair:0,
-    repairNote:"",
-    custom:true
+
+    name,stock:0,sold:0,repair:0,repairNote:"",custom:true
+
   });
 
   input.value="";
+
   saveData();
+
   render();
+
 }
 
 function deleteItem(index){
+
   const item=data[current][index];
 
   if(!item.custom)return;
@@ -599,198 +603,295 @@ function deleteItem(index){
   if(!confirm("ต้องการลบ "+item.name+" ใช่หรือไม่?"))return;
 
   data[current].splice(index,1);
+
   saveData();
+
   render();
+
 }
 
 function updateSummary(){
+
   let stock=0,sold=0,repair=0,ready=0;
 
   data[current].forEach(item=>{
+
     stock+=item.stock;
+
     sold+=item.sold;
+
     repair+=item.repair;
+
     ready+=item.stock-item.sold-item.repair;
+
   });
 
   document.getElementById("totalStock").textContent=stock;
+
   document.getElementById("totalSold").textContent=sold;
+
   document.getElementById("totalRepair").textContent=repair;
+
   document.getElementById("totalReady").textContent=ready;
+
 }
 
 function makeReport(){
+
   const lines=[
-    "รายงานสต๊อกสินค้า",
-    "วันที่ "+new Date().toLocaleString("th-TH"),
+
+    "รายงานสต๊อกประจำสัปดาห์",
+
+    "วันที่ "+new Date().toLocaleDateString("th-TH"),
+
     ""
+
   ];
 
   Object.keys(data).forEach(cat=>{
+
     lines.push("【"+categoryName(cat)+"】");
 
     data[cat].forEach(item=>{
+
       const ready=item.stock-item.sold-item.repair;
 
       lines.push(
+
         item.name+
-        " | มีทั้งหมด "+item.stock+
-        " | ขาย "+item.sold+
+
+        " | จำนวนที่มีทั้งหมด "+item.stock+
+
+        " | จำนวนที่ขาย "+item.sold+
+
         " | ส่งซ่อม "+item.repair+
+
         " | พร้อมขาย "+ready
+
       );
 
       if(item.repair>0&&item.repairNote){
-        lines.push("  หมายเหตุ: "+item.repairNote);
+
+        lines.push("หมายเหตุ: "+item.repairNote);
+
       }
+
     });
 
-    const totals=data[cat].reduce((sum,item)=>{
-      sum.stock+=item.stock;
-      sum.sold+=item.sold;
-      sum.repair+=item.repair;
-      sum.ready+=item.stock-item.sold-item.repair;
-      return sum;
-    },{stock:0,sold:0,repair:0,ready:0});
-
-    lines.push(
-      "รวม: มีทั้งหมด "+totals.stock+
-      " | ขาย "+totals.sold+
-      " | ส่งซ่อม "+totals.repair+
-      " | พร้อมขาย "+totals.ready
-    );
-
     lines.push("");
+
   });
 
-  lines.push("รายการไม่มี Stock / ไม่สั่ง");
-  lines.push("เครื่องชง: Aurora 3, Aurora 4, เครื่อง Lamar");
-  lines.push("เครื่องบด: ยังไม่มีรายการ");
-  lines.push("เครื่องปั่น: ยังไม่มีรายการ");
+  lines.push("รายการไม่สั่งซื้อ: Aurora 3, Aurora 4, เครื่อง Lamar");
 
   lastReport=lines.join("\n");
+
   document.getElementById("report").textContent=lastReport;
+
+  return lastReport;
+
 }
 
-async function copyReport(){
-  if(!lastReport)makeReport();
+function saveWeeklyReport(){
 
-  try{
-    await navigator.clipboard.writeText(lastReport);
-    alert("คัดลอกรายงานแล้ว");
-  }catch(e){
-    const area=document.createElement("textarea");
-    area.value=lastReport;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-    alert("คัดลอกรายงานแล้ว");
-  }
-}
-
-function saveReport(){
-  if(!lastReport)makeReport();
+  const text=makeReport();
 
   let history=[];
 
   try{
+
     history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
+
   }catch(e){}
 
   history.unshift({
+
     date:new Date().toLocaleString("th-TH"),
-    report:lastReport
+
+    text,
+
+    data:JSON.parse(JSON.stringify(data))
+
   });
 
   localStorage.setItem(HISTORY,JSON.stringify(history));
+
   renderHistory();
-  alert("บันทึกรายงานแล้ว");
+
+  alert("บันทึกรายงานสัปดาห์นี้เรียบร้อยแล้ว");
+
 }
 
-function renderHistory(){
-  let history=[];
+async function copyReport(){
+
+  const text=lastReport||makeReport();
 
   try{
-    history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
-  }catch(e){}
+
+    await navigator.clipboard.writeText(text);
+
+    alert("คัดลอกรายงานแล้ว");
+
+  }catch(e){
+
+    const area=document.createElement("textarea");
+
+    area.value=text;
+
+    document.body.appendChild(area);
+
+    area.select();
+
+    document.execCommand("copy");
+
+    area.remove();
+
+    alert("คัดลอกรายงานแล้ว");
+
+  }
+
+}
+
+function nextWeek(){
+
+  if(!confirm(
+
+    "เริ่มนับสัปดาห์ถัดไปใช่หรือไม่?\n"+
+
+    "ระบบจะหักจำนวนที่ขายออกจากจำนวนที่มี และเริ่มนับยอดขายใหม่"
+
+  ))return;
+
+  Object.keys(data).forEach(cat=>{
+
+    data[cat].forEach(item=>{
+
+      item.stock=item.stock-item.sold;
+
+      item.sold=0;
+
+      // คงจำนวนส่งซ่อมและหมายเหตุไว้
+
+    });
+
+  });
+
+  saveData();
+
+  render();
+
+  lastReport="";
+
+  document.getElementById("report").textContent=
+
+    "เริ่มนับสัปดาห์ถัดไปแล้ว กดบันทึกรายงานสัปดาห์นี้เพื่อบันทึกยอดใหม่";
+
+  alert("เริ่มนับสัปดาห์ถัดไปเรียบร้อย");
+
+}
+
+function toggleHistory(){
 
   const box=document.getElementById("history");
 
+  box.classList.toggle("hidden");
+
+  if(!box.classList.contains("hidden"))renderHistory();
+
+}
+
+function renderHistory(){
+
+  let history=[];
+
+  try{
+
+    history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
+
+  }catch(e){}
+
+  const box=document.getElementById("historyList");
+
   if(!history.length){
-    box.textContent="ยังไม่มีประวัติ";
+
+    box.textContent="ยังไม่มีประวัติรายงาน";
+
     return;
+
   }
 
   box.innerHTML="";
 
   history.forEach((entry,index)=>{
+
+    const text=entry.text||entry.report||"";
+
     const div=document.createElement("div");
+
     div.className="history-entry";
 
     div.innerHTML=`
-      <strong>${escapeHTML(entry.date)}</strong>
-      <div class="btn-row">
-        <button class="secondary" onclick="showHistory(${index})">ดูรายงาน</button>
-        <button class="danger" onclick="deleteHistory(${index})">ลบ</button>
-      </div>
+
+      <strong>${escapeHTML(entry.date||"")}</strong>
+
+      <div class="report-text">${escapeHTML(text)}</div>
+
+      <button class="secondary" onclick="copyHistory(${index})">คัดลอกรายงานนี้</button>
+
     `;
 
     box.appendChild(div);
+
   });
+
 }
 
-function showHistory(index){
+async function copyHistory(index){
+
   let history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
 
-  lastReport=history[index].report;
-  document.getElementById("report").textContent=lastReport;
+  const text=history[index].text||history[index].report||"";
 
-  window.scrollTo({
-    top:document.getElementById("report").offsetTop,
-    behavior:"smooth"
-  });
-}
+  try{
 
-function deleteHistory(index){
-  if(!confirm("ต้องการลบประวัตินี้ใช่หรือไม่?"))return;
+    await navigator.clipboard.writeText(text);
 
-  let history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
-  history.splice(index,1);
+    alert("คัดลอกรายงานแล้ว");
 
-  localStorage.setItem(HISTORY,JSON.stringify(history));
-  renderHistory();
-}
+  }catch(e){
 
-function newCycle(){
-  if(!confirm(
-    "เริ่มรอบใหม่ใช่หรือไม่?\n"+
-    "จำนวนขายจะถูกหักออกจากจำนวนที่มี และเริ่มนับยอดขายใหม่"
-  ))return;
+    const area=document.createElement("textarea");
 
-  Object.keys(data).forEach(cat=>{
-    data[cat].forEach(item=>{
-      item.stock=item.stock-item.sold;
-      item.sold=0;
-      // คงจำนวนส่งซ่อมและหมายเหตุไว้
-    });
-  });
+    area.value=text;
 
-  saveData();
-  render();
-  alert("เริ่มรอบใหม่เรียบร้อย");
+    document.body.appendChild(area);
+
+    area.select();
+
+    document.execCommand("copy");
+
+    area.remove();
+
+    alert("คัดลอกรายงานแล้ว");
+
+  }
+
 }
 
 document.querySelectorAll(".tab").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    selectTab(btn.dataset.tab);
-  });
+
+  btn.addEventListener("click",()=>selectTab(btn.dataset.tab));
+
 });
 
 loadData();
+
 render();
+
 renderHistory();
+
 </script>
 
 </body>
+
 </html>
