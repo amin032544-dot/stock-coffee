@@ -86,8 +86,6 @@ main{max-width:850px;margin:auto;padding:14px}
 
 .item-name{font-weight:800;font-size:15px}
 
-/* คงลำดับช่องตัวเลขตามภาพ */
-
 .item-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 
 .field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px;text-align:center}
@@ -108,9 +106,7 @@ main{max-width:850px;margin:auto;padding:14px}
 
 .repair-note input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:13px}
 
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-
-button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer}
+button{border:0;border-radius:10px;padding:11px 10px;font-size:13px;font-weight:700;cursor:pointer}
 
 .primary{background:var(--accent);color:white}
 
@@ -118,7 +114,7 @@ button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:
 
 .danger{background:#fae9e7;color:var(--red)}
 
-.add-box,.report-box,.history-box,.no-order-box{
+.add-box,.report-box,.no-order-box{
 
   background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;
 
@@ -128,9 +124,65 @@ button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:
 
 .report-text{white-space:pre-wrap;line-height:1.65;font-size:13px;background:#faf7f2;padding:12px;border-radius:10px;overflow-wrap:anywhere}
 
-.history-entry{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+.weekly-box{
+
+  background:#faf7f2;border:1px solid var(--line);
+
+  border-radius:12px;padding:13px;margin:12px 0;
+
+}
+
+.weekly-total{
+
+  display:flex;justify-content:space-between;align-items:center;
+
+  gap:10px;padding:5px 0 12px;border-bottom:1px solid var(--line);
+
+}
+
+.weekly-total strong{font-size:25px;color:var(--accent)}
+
+.weekly-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+
+.weekly-category{
+
+  background:white;border:1px solid var(--line);border-radius:10px;
+
+  padding:10px 5px;text-align:center;
+
+}
+
+.weekly-category small{display:block;color:var(--muted);font-size:11px}
+
+.weekly-category strong{display:block;font-size:19px;margin-top:4px}
+
+.report-actions{
+
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:7px;margin-top:12px;
+
+}
+
+.report-actions button{
+
+  width:100%;min-height:54px;line-height:1.35;
+
+  padding:8px 4px;font-size:12px;
+
+}
+
+.history-entry{border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
 
 .history-entry:last-child{border:0}
+
+.history-date{font-weight:800;font-size:14px;margin-bottom:9px}
+
+.history-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.history-actions button{width:100%}
+
+.history-detail{margin-top:10px}
 
 .no-order-intro{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
 
@@ -159,6 +211,10 @@ button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:
   .stat small{font-size:10px}
 
   .tab{font-size:12px}
+
+  .weekly-category strong{font-size:17px}
+
+  .report-actions button{font-size:11px}
 
 }
 
@@ -218,23 +274,57 @@ button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:
 
     </div>
 
-    <!-- รายงานรายสัปดาห์แบบเดิม -->
-
     <div class="report-box">
 
       <div class="section-title" style="margin-top:0">📋 รายงานสต๊อกรายสัปดาห์</div>
 
-      <div id="report" class="report-text">กดบันทึกรายงานสัปดาห์นี้ เพื่อสรุปสต๊อก</div>
+      <div class="weekly-box">
 
-      <div class="btn-row">
+        <div style="font-weight:800;margin-bottom:8px">📦 เครื่องที่ขายได้สัปดาห์นี้</div>
 
-        <button class="primary" onclick="saveWeeklyReport()">บันทึกรายงานสัปดาห์นี้</button>
+        <div class="weekly-total">
 
-        <button class="secondary" onclick="copyReport()">คัดลอกรายงาน</button>
+          <span>ยอดขายรวมทุกหมวด</span>
+
+          <strong id="weeklyTotal">0 เครื่อง</strong>
+
+        </div>
+
+        <div class="weekly-breakdown">
+
+          <div class="weekly-category">
+
+            <small>เครื่องชง</small>
+
+            <strong id="weeklyMachine">0</strong>
+
+          </div>
+
+          <div class="weekly-category">
+
+            <small>เครื่องบด</small>
+
+            <strong id="weeklyGrinder">0</strong>
+
+          </div>
+
+          <div class="weekly-category">
+
+            <small>เครื่องปั่น</small>
+
+            <strong id="weeklyBlender">0</strong>
+
+          </div>
+
+        </div>
 
       </div>
 
-      <div class="btn-row">
+      <div id="report" class="report-text">กดบันทึกรายงานสัปดาห์นี้ เพื่อสรุปสต๊อก</div>
+
+      <div class="report-actions">
+
+        <button class="primary" onclick="saveWeeklyReport()">บันทึกรายงานสัปดาห์นี้</button>
 
         <button class="secondary" onclick="nextWeek()">เริ่มนับสัปดาห์ถัดไป</button>
 
@@ -253,8 +343,6 @@ button{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:
     </div>
 
   </div>
-
-  <!-- แท็บไม่สั่ง แยกจากระบบสต๊อก -->
 
   <div id="noOrderView" class="hidden">
 
@@ -336,11 +424,11 @@ let current="machine";
 
 let lastReport="";
 
+let openHistoryIndex=null;
+
 function loadData(){
 
   let saved=null;
-
-  // อ่านข้อมูลเดิมก่อน เพื่อไม่ให้ข้อมูลสต๊อกหาย
 
   try{
 
@@ -419,6 +507,30 @@ function escapeHTML(value){
 function categoryName(cat){
 
   return {machine:"เครื่องชง",grinder:"เครื่องบด",blender:"เครื่องปั่น"}[cat];
+
+}
+
+function getHistory(){
+
+  try{
+
+    let saved=localStorage.getItem(HISTORY);
+
+    if(!saved){
+
+      saved=localStorage.getItem("stockCoffeeHistory_v2");
+
+      if(saved)localStorage.setItem(HISTORY,saved);
+
+    }
+
+    return JSON.parse(saved||"[]");
+
+  }catch(e){
+
+    return [];
+
+  }
 
 }
 
@@ -523,6 +635,8 @@ function render(){
   });
 
   updateSummary();
+
+  updateWeeklySummary();
 
 }
 
@@ -636,13 +750,61 @@ function updateSummary(){
 
 }
 
+function getWeeklySales(){
+
+  const totals={machine:0,grinder:0,blender:0};
+
+  Object.keys(totals).forEach(cat=>{
+
+    (data[cat]||[]).forEach(item=>{
+
+      totals[cat]+=Number(item.sold)||0;
+
+    });
+
+  });
+
+  totals.total=totals.machine+totals.grinder+totals.blender;
+
+  return totals;
+
+}
+
+function updateWeeklySummary(){
+
+  const totals=getWeeklySales();
+
+  document.getElementById("weeklyTotal").textContent=totals.total+" เครื่อง";
+
+  document.getElementById("weeklyMachine").textContent=totals.machine;
+
+  document.getElementById("weeklyGrinder").textContent=totals.grinder;
+
+  document.getElementById("weeklyBlender").textContent=totals.blender;
+
+}
+
 function makeReport(){
+
+  const sales=getWeeklySales();
 
   const lines=[
 
     "รายงานสต๊อกประจำสัปดาห์",
 
     "วันที่ "+new Date().toLocaleDateString("th-TH"),
+
+    "",
+
+    "【สรุปเครื่องที่ขายได้สัปดาห์นี้】",
+
+    "ยอดขายรวม "+sales.total+" เครื่อง",
+
+    "เครื่องชง "+sales.machine+" เครื่อง",
+
+    "เครื่องบด "+sales.grinder+" เครื่อง",
+
+    "เครื่องปั่น "+sales.blender+" เครื่อง",
 
     ""
 
@@ -692,23 +854,31 @@ function makeReport(){
 
 }
 
-function saveWeeklyReport(){
+function saveWeeklyReport(showMessage=true){
 
   const text=makeReport();
 
-  let history=[];
+  const history=getHistory();
 
-  try{
+  if(history.length && history[0].text===text){
 
-    history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
+    if(showMessage)alert("รายงานสัปดาห์นี้ถูกบันทึกไว้แล้ว");
 
-  }catch(e){}
+    renderHistory();
+
+    return false;
+
+  }
+
+  const sales=getWeeklySales();
 
   history.unshift({
 
     date:new Date().toLocaleString("th-TH"),
 
     text,
+
+    sales,
 
     data:JSON.parse(JSON.stringify(data))
 
@@ -718,37 +888,9 @@ function saveWeeklyReport(){
 
   renderHistory();
 
-  alert("บันทึกรายงานสัปดาห์นี้เรียบร้อยแล้ว");
+  if(showMessage)alert("บันทึกรายงานสัปดาห์นี้เรียบร้อยแล้ว");
 
-}
-
-async function copyReport(){
-
-  const text=lastReport||makeReport();
-
-  try{
-
-    await navigator.clipboard.writeText(text);
-
-    alert("คัดลอกรายงานแล้ว");
-
-  }catch(e){
-
-    const area=document.createElement("textarea");
-
-    area.value=text;
-
-    document.body.appendChild(area);
-
-    area.select();
-
-    document.execCommand("copy");
-
-    area.remove();
-
-    alert("คัดลอกรายงานแล้ว");
-
-  }
+  return true;
 
 }
 
@@ -758,9 +900,13 @@ function nextWeek(){
 
     "เริ่มนับสัปดาห์ถัดไปใช่หรือไม่?\n"+
 
-    "ระบบจะหักจำนวนที่ขายออกจากจำนวนที่มี และเริ่มนับยอดขายใหม่"
+    "ระบบจะบันทึกรายงานสัปดาห์นี้ก่อน\n"+
+
+    "จากนั้นจะหักจำนวนที่ขายออกจากจำนวนที่มี และเริ่มนับยอดขายใหม่"
 
   ))return;
+
+  saveWeeklyReport(false);
 
   Object.keys(data).forEach(cat=>{
 
@@ -802,13 +948,7 @@ function toggleHistory(){
 
 function renderHistory(){
 
-  let history=[];
-
-  try{
-
-    history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
-
-  }catch(e){}
+  const history=getHistory();
 
   const box=document.getElementById("historyList");
 
@@ -826,17 +966,39 @@ function renderHistory(){
 
     const text=entry.text||entry.report||"";
 
+    const isOpen=openHistoryIndex===index;
+
     const div=document.createElement("div");
 
     div.className="history-entry";
 
     div.innerHTML=`
 
-      <strong>${escapeHTML(entry.date||"")}</strong>
+      <div class="history-date">📅 ${escapeHTML(entry.date||"รายงานเก่า")}</div>
 
-      <div class="report-text">${escapeHTML(text)}</div>
+      <div class="history-actions">
 
-      <button class="secondary" onclick="copyHistory(${index})">คัดลอกรายงานนี้</button>
+        <button class="secondary" onclick="toggleHistoryEntry(${index})">
+
+          ${isOpen?"ปิดรายงาน":"ดูรายงาน"}
+
+        </button>
+
+        <button class="danger" onclick="deleteHistory(${index})">ลบประวัติ</button>
+
+      </div>
+
+      <div class="history-detail ${isOpen?"":"hidden"}">
+
+        <div class="report-text">${escapeHTML(text)}</div>
+
+        <div class="btn-row">
+
+          <button class="secondary" onclick="toggleHistoryEntry(${index})">ปิดรายงาน</button>
+
+        </div>
+
+      </div>
 
     `;
 
@@ -846,35 +1008,29 @@ function renderHistory(){
 
 }
 
-async function copyHistory(index){
+function toggleHistoryEntry(index){
 
-  let history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
+  openHistoryIndex=openHistoryIndex===index?null:index;
 
-  const text=history[index].text||history[index].report||"";
+  renderHistory();
 
-  try{
+}
 
-    await navigator.clipboard.writeText(text);
+function deleteHistory(index){
 
-    alert("คัดลอกรายงานแล้ว");
+  const history=getHistory();
 
-  }catch(e){
+  if(!history[index])return;
 
-    const area=document.createElement("textarea");
+  if(!confirm("ต้องการลบประวัติรายงานนี้ใช่หรือไม่?"))return;
 
-    area.value=text;
+  history.splice(index,1);
 
-    document.body.appendChild(area);
+  openHistoryIndex=null;
 
-    area.select();
+  localStorage.setItem(HISTORY,JSON.stringify(history));
 
-    document.execCommand("copy");
-
-    area.remove();
-
-    alert("คัดลอกรายงานแล้ว");
-
-  }
+  renderHistory();
 
 }
 
