@@ -1,191 +1,693 @@
+
+
 <!DOCTYPE html>
+
 <html lang="th">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <meta name="theme-color" content="#211b18">
+
 <title>Stock เครื่องกาแฟ</title>
+
 <style>
+
 :root{--ink:#211b18;--muted:#786d65;--cream:#faf7f2;--card:#fff;--accent:#8b5738;--line:#e9e1d9;--green:#26734d;--red:#b64237}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
 header{background:var(--ink);color:white;padding:22px 17px 20px;border-radius:0 0 22px 22px}
-header h1{font-size:23px;margin:0 0 5px}header p{font-size:13px;color:#d6c9bf;margin:0}
+
+header h1{font-size:23px;margin:0 0 5px}
+
+header p{font-size:13px;color:#d6c9bf;margin:0}
+
 main{max-width:760px;margin:auto;padding:15px 13px 40px}
+
 .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 10px}
-.datebox{font-size:13px;color:var(--muted)}input,button{font:inherit}
+
+.datebox{font-size:13px;color:var(--muted)}
+
+input,button,select{font:inherit}
+
 input[type=date]{border:1px solid var(--line);border-radius:10px;padding:8px;background:white;color:var(--ink)}
+
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+
 .tab{border:1px solid var(--line);border-radius:12px;background:white;padding:11px 4px;font-weight:700;color:var(--muted)}
+
 .tab.active{background:var(--accent);border-color:var(--accent);color:white}
+
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 17px}
+
 .sum{background:white;border:1px solid var(--line);border-radius:13px;padding:11px}
-.sum small{display:block;color:var(--muted);font-size:11px}.sum strong{font-size:23px;display:block;margin-top:3px}
+
+.sum small{display:block;color:var(--muted);font-size:11px}
+
+.sum strong{font-size:23px;display:block;margin-top:3px}
+
 .toolbar{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+
 .search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:white;outline:none}
+
 .section-title{font-size:16px;font-weight:800;margin:16px 2px 9px}
+
 .item{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}
+
 .itemhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.name{font-weight:800;font-size:15px}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#f2eee9;color:var(--muted);white-space:nowrap}
-.pill.zero{background:#fae9e6;color:var(--red)}.pill.ok{background:#e7f3eb;color:var(--green)}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}
-.field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px 5px;text-align:center;font-size:17px;font-weight:700;background:#fff}
-.field.remain input{background:#f1f7f2;color:var(--green);border-color:#d8e9dc}
+
+.name{font-weight:800;font-size:15px}
+
+.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#f2eee9;color:var(--muted);white-space:nowrap}
+
+.pill.zero{background:#fae9e6;color:var(--red)}
+
+.pill.ok{background:#e7f3eb;color:var(--green)}
+
+.fields{display:grid;grid-template-columns:1fr;gap:8px}
+
+.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+
+.field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px 8px;text-align:center;font-size:18px;font-weight:700;background:#fff}
+
 .note{font-size:11px;color:var(--muted);margin-top:8px}
+
 .btn{border:0;border-radius:11px;padding:11px 14px;font-weight:700;cursor:pointer}
-.primary{background:var(--accent);color:white}.light{background:white;border:1px solid var(--line);color:var(--ink)}.dark{background:var(--ink);color:white}.danger{background:#fae9e6;color:var(--red)}
+
+.primary{background:var(--accent);color:white}
+
+.light{background:white;border:1px solid var(--line);color:var(--ink)}
+
+.dark{background:var(--ink);color:white}
+
+.danger{background:#fae9e6;color:var(--red)}
+
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0}
+
 .full{width:100%}
-.report{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:16px}
-.report textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.55 inherit;resize:vertical;white-space:pre-wrap}
+
+.addbox{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;margin:14px 0}
+
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.addgrid .wide{grid-column:1/-1}
+
+.addgrid label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+
+.addgrid input,.addgrid select{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+
 .history{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
-.history summary{font-weight:700;cursor:pointer}.history pre{white-space:pre-wrap;font:12px/1.5 inherit;color:#51473f}
+
+.history summary{font-weight:700;cursor:pointer}
+
+.history pre{white-space:pre-wrap;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#51473f}
+
 .empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+
 footer{font-size:11px;color:var(--muted);text-align:center;margin:22px 0}
+
 @media(min-width:600px){.items{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.item{align-self:start}}
+
 </style>
+
 </head>
+
 <body>
-<header><h1>📦 Stock เครื่องกาแฟ</h1><p>ระบบนับสต๊อกเครื่องชง • เครื่องบด • เครื่องปั่น</p></header>
+
+<header>
+
+<h1>📦 Stock เครื่องกาแฟ</h1>
+
+<p>ระบบนับสต๊อกเครื่องชง • เครื่องบด • เครื่องปั่น</p>
+
+</header>
+
 <main>
-  <div class="topline"><div><b>รอบนับสต๊อก</b><div class="datebox">เลือกวันที่รายงานประจำสัปดาห์</div></div><input id="reportDate" type="date"></div>
+
+  <div class="topline">
+
+    <div><b>รอบนับสต๊อก</b><div class="datebox">เลือกวันที่รายงานประจำสัปดาห์</div></div>
+
+    <input id="reportDate" type="date">
+
+  </div>
+
   <div class="summary" id="summary"></div>
+
   <div class="tabs" id="tabs">
+
     <button class="tab active" data-cat="เครื่องชง">☕ เครื่องชง</button>
+
     <button class="tab" data-cat="เครื่องบด">⚙️ เครื่องบด</button>
+
     <button class="tab" data-cat="เครื่องปั่น">🥤 เครื่องปั่น</button>
+
   </div>
-  <div class="toolbar"><input id="search" class="search" placeholder="ค้นหารุ่นสินค้า..."></div>
+
+  <div class="toolbar">
+
+    <input id="search" class="search" placeholder="ค้นหารุ่นสินค้า...">
+
+  </div>
+
   <div class="section-title" id="listTitle">รายการเครื่องชง</div>
+
   <div id="items" class="items"></div>
+
+  <div class="addbox">
+
+    <div class="section-title" style="margin-top:0">➕ เพิ่มรายการเครื่อง</div>
+
+    <div class="addgrid">
+
+      <div class="wide">
+
+        <label for="newName">ชื่อรุ่น / ชื่อสินค้า</label>
+
+        <input id="newName" type="text" placeholder="เช่น CM 100 หรือ A5">
+
+      </div>
+
+      <div>
+
+        <label for="newCat">หมวดหมู่</label>
+
+        <select id="newCat">
+
+          <option>เครื่องชง</option>
+
+          <option>เครื่องบด</option>
+
+          <option>เครื่องปั่น</option>
+
+        </select>
+
+      </div>
+
+      <div>
+
+        <label for="newQty">จำนวนที่มี</label>
+
+        <input id="newQty" type="number" min="0" step="1" inputmode="numeric" value="0">
+
+      </div>
+
+      <div class="wide">
+
+        <button class="btn primary full" id="addItem">เพิ่มรายการ</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
   <div class="actions">
-    <button class="btn primary" id="save">บันทึกรายงานสัปดาห์นี้</button>
+
+    <button class="btn primary" id="save">บันทึกสต๊อกสัปดาห์นี้</button>
+
     <button class="btn light" id="copy">คัดลอกรายงาน</button>
-    <button class="btn dark" id="next">เริ่มนับสัปดาห์ถัดไป</button>
+
     <button class="btn light" id="historyBtn">ดูประวัติรายงาน</button>
+
+    <button class="btn dark" id="next">เริ่มรอบนับใหม่</button>
+
   </div>
-  <div class="report">
-    <div class="section-title" style="margin-top:0">ตัวอย่างรายงานส่งหัวหน้า</div>
-    <textarea id="reportText" readonly></textarea>
-    <button class="btn light full" id="refresh" style="margin-top:8px">อัปเดตรายงาน</button>
-  </div>
+
   <section id="historySection" hidden>
+
     <div class="section-title">ประวัติรายงานที่บันทึกไว้</div>
+
     <div id="historyList"></div>
+
   </section>
-  <div class="section-title">รายการที่ไม่มี Stock / ไม่สั่ง</div>
-  <div class="item">
-    <div class="itemhead"><span class="name">Aurora 3</span><span class="pill">ไม่สั่ง</span></div>
-    <div class="itemhead"><span class="name">Aurora 4</span><span class="pill">ไม่สั่ง</span></div>
-    <div class="itemhead" style="margin-bottom:0"><span class="name">เครื่อง Lamar</span><span class="pill">ไม่สั่ง</span></div>
-  </div>
+
   <footer>ข้อมูลบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</footer>
+
 </main>
+
 <script>
+
 const initial = [
- {cat:"เครื่องชง",name:"CM 6",stock:0,sold:0},
- {cat:"เครื่องชง",name:"CM 95",stock:3,sold:0},
- {cat:"เครื่องชง",name:"CM 98",stock:6,sold:0,detail:"สีเงิน 3 ตัว • สีดำ 3 ตัว",colors:[{name:"สีเงิน",qty:3},{name:"สีดำ",qty:3}]},
- {cat:"เครื่องชง",name:"Aurora 6",stock:4,sold:0},
- {cat:"เครื่องชง",name:"AI4",stock:0,sold:0},
- {cat:"เครื่องชง",name:"Cosmo Life Pro",stock:3,sold:0},
- {cat:"เครื่องชง",name:"Apresso RS",stock:3,sold:0},
- {cat:"เครื่องชง",name:"Aurora 2",stock:2,sold:0},
- {cat:"เครื่องชง",name:"ปลั๊กแปลงไฟฟ้า",stock:2,sold:0},
- {cat:"เครื่องบด",name:"N75",stock:4,sold:0},
- {cat:"เครื่องบด",name:"C800",stock:6,sold:0},
- {cat:"เครื่องบด",name:"A64",stock:8,sold:0},
- {cat:"เครื่องบด",name:"A1 Black",stock:2,sold:0},
- {cat:"เครื่องบด",name:"A1 Pro",stock:3,sold:0},
- {cat:"เครื่องบด",name:"A4",stock:1,sold:0},
- {cat:"เครื่องบด",name:"A2 Pro",stock:2,sold:0},
- {cat:"เครื่องบด",name:"Tita 64 Jx",stock:3,sold:0},
- {cat:"เครื่องบด",name:"A7 Mini",stock:3,sold:0},
- {cat:"เครื่องบด",name:"A7 ตัวใหญ่",stock:1,sold:0},
- {cat:"เครื่องบด",name:"CK74W GBW",stock:2,sold:0},
- {cat:"เครื่องบด",name:"ออโต้แทมป์",stock:2,sold:0},
- {cat:"เครื่องปั่น",name:"Imix 9,900",stock:2,sold:0},
- {cat:"เครื่องปั่น",name:"Imix 9,500",stock:0,sold:0},
- {cat:"เครื่องปั่น",name:"Imix 6,000",stock:1,sold:0},
- {cat:"เครื่องปั่น",name:"Imix 3,500",stock:2,sold:0}
+
+ {cat:"เครื่องชง",name:"CM 6",stock:0},
+
+ {cat:"เครื่องชง",name:"CM 95",stock:3},
+
+ {cat:"เครื่องชง",name:"CM 98",stock:6,detail:"สีเงิน 3 ตัว • สีดำ 3 ตัว"},
+
+ {cat:"เครื่องชง",name:"Aurora 6",stock:4},
+
+ {cat:"เครื่องชง",name:"AI4",stock:0},
+
+ {cat:"เครื่องชง",name:"Cosmo Life Pro",stock:3},
+
+ {cat:"เครื่องชง",name:"Apresso RS",stock:3},
+
+ {cat:"เครื่องชง",name:"Aurora 2",stock:2},
+
+ {cat:"เครื่องชง",name:"ปลั๊กแปลงไฟฟ้า",stock:2},
+
+ {cat:"เครื่องบด",name:"N75",stock:4},
+
+ {cat:"เครื่องบด",name:"C800",stock:6},
+
+ {cat:"เครื่องบด",name:"A64",stock:8},
+
+ {cat:"เครื่องบด",name:"A1 Black",stock:2},
+
+ {cat:"เครื่องบด",name:"A1 Pro",stock:3},
+
+ {cat:"เครื่องบด",name:"A4",stock:1},
+
+ {cat:"เครื่องบด",name:"A2 Pro",stock:2},
+
+ {cat:"เครื่องบด",name:"Tita 64 Jx",stock:3},
+
+ {cat:"เครื่องบด",name:"A7 Mini",stock:3},
+
+ {cat:"เครื่องบด",name:"A7 ตัวใหญ่",stock:1},
+
+ {cat:"เครื่องบด",name:"CK74W GBW",stock:2},
+
+ {cat:"เครื่องบด",name:"ออโต้แทมป์",stock:2},
+
+ {cat:"เครื่องปั่น",name:"Imix 9,900",stock:2},
+
+ {cat:"เครื่องปั่น",name:"Imix 9,500",stock:0},
+
+ {cat:"เครื่องปั่น",name:"Imix 6,000",stock:1},
+
+ {cat:"เครื่องปั่น",name:"Imix 3,500",stock:2}
+
 ];
-const KEY="stockCoffeeApp_v1", HISTORY="stockCoffeeHistory_v1";
-let data=JSON.parse(localStorage.getItem(KEY)||"null")||initial.map(x=>({...x}));
-let history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
-let category="เครื่องชง";
+
+const KEY="stockCoffeeApp_v2";
+
+const OLDKEY="stockCoffeeApp_v1";
+
+const HISTORY="stockCoffeeHistory_v2";
+
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function saveLocal(){localStorage.setItem(KEY,JSON.stringify(data))}
-function dateThai(v){if(!v)return "";let d=new Date(v+"T00:00:00");return d.toLocaleDateString("th-TH",{day:"2-digit",month:"2-digit",year:"numeric"})}
-function totals(cat){let a=data.filter(x=>x.cat===cat);return {stock:a.reduce((s,x)=>s+x.stock,0),sold:a.reduce((s,x)=>s+x.sold,0),remain:a.reduce((s,x)=>s+x.stock-x.sold,0)}}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+}[c]));
+
+function loadData(){
+
+ let current=localStorage.getItem(KEY);
+
+ if(current){
+
+  try{return JSON.parse(current)}catch(e){}
+
+ }
+
+ let old=localStorage.getItem(OLDKEY);
+
+ if(old){
+
+  try{
+
+   return JSON.parse(old).map(x=>({
+
+    ...x,
+
+    stock:Math.max(0,(Number(x.stock)||0)-(Number(x.sold)||0))
+
+   }));
+
+  }catch(e){}
+
+ }
+
+ return initial.map(x=>({...x,custom:false}));
+
+}
+
+let data=loadData();
+
+let history=JSON.parse(localStorage.getItem(HISTORY)||"[]");
+
+let category="เครื่องชง";
+
+function saveLocal(){
+
+ localStorage.setItem(KEY,JSON.stringify(data));
+
+}
+
+function dateThai(v){
+
+ if(!v)return "";
+
+ let d=new Date(v+"T00:00:00");
+
+ return d.toLocaleDateString("th-TH",{day:"2-digit",month:"2-digit",year:"numeric"});
+
+}
+
+function totals(cat){
+
+ return data.filter(x=>x.cat===cat)
+
+  .reduce((s,x)=>s+(Number(x.stock)||0),0);
+
+}
+
 function updateSummary(){
+
  const cats=["เครื่องชง","เครื่องบด","เครื่องปั่น"];
- $("summary").innerHTML=cats.map(c=>{let t=totals(c);return `<div class="sum"><small>${c}</small><strong>${t.remain}</strong><small>คงเหลือเครื่อง</small></div>`}).join("");
+
+ $("summary").innerHTML=cats.map(c=>`
+
+  <div class="sum">
+
+   <small>${c}</small>
+
+   <strong>${totals(c)}</strong>
+
+   <small>คงเหลือเครื่อง</small>
+
+  </div>
+
+ `).join("");
+
 }
-function render(){
- $("listTitle").textContent="รายการ"+category;
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.cat===category));
- const q=$("search").value.trim().toLowerCase();
- const list=data.filter(x=>x.cat===category&&x.name.toLowerCase().includes(q));
- $("items").innerHTML=list.map(x=>{let i=data.indexOf(x),remain=Math.max(0,x.stock-x.sold);
- return `<article class="item">
- <div class="itemhead"><span class="name">${esc(x.name)}</span><span class="pill ${remain===0?"zero":"ok"}">${remain===0?"หมดสต๊อก":"คงเหลือ "+remain+" เครื่อง"}</span></div>
- <div class="fields">
-  <div class="field"><label>จำนวนที่มี</label><input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-k="stock" value="${x.stock}"></div>
-  <div class="field"><label>จำนวนที่ขาย</label><input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-k="sold" value="${x.sold}"></div>
-  <div class="field remain"><label>คงเหลือ</label><input value="${remain}" readonly></div>
- </div>${x.detail?`<div class="note">${esc(x.detail)} (แก้จำนวนรวมได้ที่ช่องจำนวนที่มี)</div>`:""}
- </article>`}).join("")||'<div class="empty">ไม่พบรายการสินค้า</div>';
- updateSummary();makeReport();
-}
+
 function makeReport(){
- let d=dateThai($("reportDate").value),out=`ยอดคงเหลือเครื่องชง เครื่องบด เครื่องปั่น\n>>>> ${d} <<<<\n`;
+
+ let out=`รายงานยอดสต๊อกเครื่องกาแฟ\nวันที่ ${dateThai($("reportDate").value)}\n`;
+
  ["เครื่องชง","เครื่องบด","เครื่องปั่น"].forEach(cat=>{
+
   out+=`\n${cat}\n`;
+
   data.filter(x=>x.cat===cat).forEach(x=>{
-   let r=x.stock-x.sold;
-   out+=`- ${x.name} >> มี ${x.stock} ตัว | ขาย ${x.sold} ตัว | เหลือ ${r} ตัว\n`;
-   if(x.name==="CM 98"&&x.colors)out+=`  ** ${x.colors.map(c=>c.name+" "+c.qty+" ตัว").join(" | ")} **\n`;
+
+   out+=`- ${x.name}: คงเหลือ ${x.stock} เครื่อง\n`;
+
   });
-  let t=totals(cat);out+=`รวม${cat}: มี ${t.stock} | ขาย ${t.sold} | คงเหลือ ${t.remain} ตัว\n`;
+
+  out+=`รวม${cat}: ${totals(cat)} เครื่อง\n`;
+
  });
- out+=`\nเครื่องที่ไม่มี Stock / ไม่สั่ง\n1. Aurora 3 >>> ไม่สั่ง\n2. Aurora 4 >>> ไม่สั่ง\n3. เครื่อง Lamar >>> ไม่สั่ง`;
- $("reportText").value=out;
+
+ return out;
+
 }
-$("tabs").addEventListener("click",e=>{let b=e.target.closest("button[data-cat]");if(b){category=b.dataset.cat;render()}});
-$("search").addEventListener("input",render);
-$("items").addEventListener("change",e=>{
- let el=e.target;if(!el.matches("input[data-i]"))return;
- let i=Number(el.dataset.i),k=el.dataset.k,v=Math.max(0,Math.floor(Number(el.value)||0));
- data[i][k]=v;
- if(data[i].sold>data[i].stock){data[i].sold=data[i].stock;alert("จำนวนที่ขายไม่สามารถมากกว่าจำนวนที่มีได้ ระบบปรับยอดขายให้เท่ากับจำนวนที่มี")}
- if(data[i].name==="CM 98"&&k==="stock"){data[i].colors=[{name:"สีเงิน",qty:Math.min(3,v)},{name:"สีดำ",qty:Math.max(0,v-Math.min(3,v))}];data[i].detail=`สีเงิน ${data[i].colors[0].qty} ตัว • สีดำ ${data[i].colors[1].qty} ตัว`}
- saveLocal();render();
+
+function render(){
+
+ $("listTitle").textContent="รายการ"+category;
+
+ document.querySelectorAll(".tab").forEach(b=>
+
+  b.classList.toggle("active",b.dataset.cat===category)
+
+ );
+
+ const q=$("search").value.trim().toLowerCase();
+
+ const list=data.filter(x=>
+
+  x.cat===category && x.name.toLowerCase().includes(q)
+
+ );
+
+ $("items").innerHTML=list.map(x=>{
+
+  let i=data.indexOf(x);
+
+  let remain=Number(x.stock)||0;
+
+  return `<article class="item">
+
+   <div class="itemhead">
+
+    <span class="name">${esc(x.name)}</span>
+
+    <span class="pill ${remain===0?"zero":"ok"}">
+
+     ${remain===0?"หมดสต๊อก":"คงเหลือ "+remain+" เครื่อง"}
+
+    </span>
+
+   </div>
+
+   <div class="fields">
+
+    <div class="field">
+
+     <label>จำนวนคงเหลือ</label>
+
+     <input type="number" min="0" step="1" inputmode="numeric"
+
+      data-i="${i}" value="${remain}">
+
+    </div>
+
+   </div>
+
+   ${x.detail?`<div class="note">${esc(x.detail)}</div>`:""}
+
+   ${x.custom?`
+
+    <div style="text-align:right;margin-top:9px">
+
+     <button class="btn danger" data-delete="${i}">ลบรายการ</button>
+
+    </div>`:""}
+
+  </article>`;
+
+ }).join("")||'<div class="empty">ไม่พบรายการสินค้า</div>';
+
+ updateSummary();
+
+}
+
+$("tabs").addEventListener("click",e=>{
+
+ let b=e.target.closest("button[data-cat]");
+
+ if(b){category=b.dataset.cat;render()}
+
 });
+
+$("search").addEventListener("input",render);
+
+$("items").addEventListener("change",e=>{
+
+ let el=e.target;
+
+ if(!el.matches("input[data-i]"))return;
+
+ let i=Number(el.dataset.i);
+
+ let v=Math.max(0,Math.floor(Number(el.value)||0));
+
+ data[i].stock=v;
+
+ saveLocal();
+
+ render();
+
+});
+
+$("items").addEventListener("click",e=>{
+
+ let b=e.target.closest("button[data-delete]");
+
+ if(!b)return;
+
+ let i=Number(b.dataset.delete);
+
+ if(!confirm(`ต้องการลบรายการ "${data[i].name}" ใช่หรือไม่?`))return;
+
+ data.splice(i,1);
+
+ saveLocal();
+
+ render();
+
+});
+
+$("addItem").onclick=()=>{
+
+ let name=$("newName").value.trim();
+
+ let cat=$("newCat").value;
+
+ let qty=Math.max(0,Math.floor(Number($("newQty").value)||0));
+
+ if(!name){
+
+  alert("กรุณาใส่ชื่อรุ่นหรือชื่อสินค้า");
+
+  $("newName").focus();
+
+  return;
+
+ }
+
+ if(data.some(x=>x.cat===cat&&x.name.toLowerCase()===name.toLowerCase())){
+
+  alert("มีรายการชื่อนี้ในหมวดหมู่นี้แล้ว");
+
+  return;
+
+ }
+
+ data.push({cat,name,stock:qty,custom:true});
+
+ saveLocal();
+
+ category=cat;
+
+ $("search").value="";
+
+ $("newName").value="";
+
+ $("newQty").value="0";
+
+ render();
+
+ alert("เพิ่มรายการเรียบร้อยแล้ว");
+
+};
+
 $("reportDate").value=new Date().toISOString().slice(0,10);
-$("reportDate").addEventListener("change",makeReport);
-$("refresh").onclick=makeReport;
+
 $("save").onclick=()=>{
- makeReport();let snap={date:$("reportDate").value,text:$("reportText").value,data:JSON.parse(JSON.stringify(data))};
- history.unshift(snap);localStorage.setItem(HISTORY,JSON.stringify(history));
- alert("บันทึกรายงานประจำสัปดาห์แล้ว");showHistory();
+
+ let snap={
+
+  date:$("reportDate").value,
+
+  text:makeReport(),
+
+  data:JSON.parse(JSON.stringify(data))
+
+ };
+
+ history.unshift(snap);
+
+ localStorage.setItem(HISTORY,JSON.stringify(history));
+
+ alert("บันทึกสต๊อกสัปดาห์นี้แล้ว");
+
+ showHistory();
+
 };
+
 $("copy").onclick=async()=>{
- makeReport();try{await navigator.clipboard.writeText($("reportText").value);alert("คัดลอกรายงานแล้ว นำไปวางส่งหัวหน้าได้เลย")}catch(e){$("reportText").focus();$("reportText").select();alert("เลือกข้อความไว้แล้ว กดคัดลอกได้เลย")}
+
+ let text=makeReport();
+
+ try{
+
+  await navigator.clipboard.writeText(text);
+
+  alert("คัดลอกรายงานแล้ว นำไปวางส่งได้เลย");
+
+ }catch(e){
+
+  let ta=document.createElement("textarea");
+
+  ta.value=text;
+
+  document.body.appendChild(ta);
+
+  ta.select();
+
+  alert("เลือกข้อความแล้ว กดคัดลอกได้เลย");
+
+  ta.remove();
+
+ }
+
 };
+
 $("next").onclick=()=>{
- if(!confirm("เริ่มสัปดาห์ใหม่ใช่ไหม? ระบบจะนำยอดคงเหลือไปเป็นจำนวนที่มี และตั้งยอดขายเป็น 0 โดยเก็บรายงานเก่าไว้"))return;
- data=data.map(x=>({...x,stock:Math.max(0,x.stock-x.sold),sold:0}));
- data.forEach(x=>{if(x.name==="CM 98"){x.colors=[{name:"สีเงิน",qty:Math.min(3,x.stock)},{name:"สีดำ",qty:Math.max(0,x.stock-3)}];x.detail=`สีเงิน ${x.colors[0].qty} ตัว • สีดำ ${x.colors[1].qty} ตัว`}});
- saveLocal();$("reportDate").value=new Date().toISOString().slice(0,10);render();window.scrollTo({top:0,behavior:"smooth"});
+
+ if(!confirm("เริ่มรอบนับใหม่ใช่ไหม? จำนวนคงเหลือปัจจุบันจะยังคงอยู่ และสามารถแก้ไขได้ตามยอดจริง"))return;
+
+ $("reportDate").value=new Date().toISOString().slice(0,10);
+
+ render();
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
 };
+
 function showHistory(){
+
  $("historySection").hidden=false;
- $("historyList").innerHTML=history.length?history.map((h,i)=>`<details class="history"><summary>${dateThai(h.date)} — รายงานครั้งที่ ${history.length-i}</summary><pre>${esc(h.text)}</pre><button class="btn light" onclick="copyOld(${i})">คัดลอกรายงานนี้</button></details>`).join(""):'<div class="empty">ยังไม่มีประวัติรายงาน</div>';
+
+ $("historyList").innerHTML=history.length
+
+ ?history.map((h,i)=>`
+
+  <details class="history">
+
+   <summary>${dateThai(h.date)} — รายงานครั้งที่ ${history.length-i}</summary>
+
+   <pre>${esc(h.text)}</pre>
+
+   <button class="btn light" data-copy-old="${i}">คัดลอกรายงานนี้</button>
+
+  </details>
+
+ `).join("")
+
+ :'<div class="empty">ยังไม่มีประวัติรายงาน</div>';
+
 }
-window.copyOld=async i=>{try{await navigator.clipboard.writeText(history[i].text);alert("คัดลอกรายงานแล้ว")}catch(e){alert("ไม่สามารถคัดลอกได้")}};
-$("historyBtn").onclick=()=>{showHistory();$("historySection").scrollIntoView({behavior:"smooth"})};
+
+$("historyList").addEventListener("click",async e=>{
+
+ let b=e.target.closest("button[data-copy-old]");
+
+ if(!b)return;
+
+ let i=Number(b.dataset.copyOld);
+
+ try{
+
+  await navigator.clipboard.writeText(history[i].text);
+
+  alert("คัดลอกรายงานแล้ว");
+
+ }catch(e){
+
+  alert("คัดลอกไม่สำเร็จ");
+
+ }
+
+});
+
+$("historyBtn").onclick=()=>{
+
+ showHistory();
+
+ $("historySection").scrollIntoView({behavior:"smooth"});
+
+};
+
 render();
+
 </script>
+
 </body>
+
 </html>
